@@ -1,0 +1,903 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alief rentcar depok | Sewa Mobil Terpercaya</title>
+    <!-- Menggunakan Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & VARIABEL --- */
+        :root {
+            /* Palet Warna: Hitam, Putih, Biru Campuran */
+            --primary-blue: #0056b3;
+            --dark-blue: #003366;
+            --accent-blue: #007bff;
+            --black: #111111;
+            --dark-gray: #222222;
+            --light-gray: #f4f7f6;
+            --white: #ffffff;
+            --text-color: #333333;
+            
+            /* Gradasi Kustom sesuai request */
+            --gradient-theme: linear-gradient(135deg, #111111 0%, #003366 100%);
+            --gradient-wa: linear-gradient(135deg, #000000 30%, #ffffff 50%, #0056b3 100%);
+            
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER & NAVIGASI --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark-gray);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background: var(--gradient-theme);
+            color: var(--white) !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 86, 179, 0.4);
+        }
+
+        .btn-nav::after {
+            display: none;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+
+        /* --- HERO SECTION (REVISI: TANPA SEARCH BOX) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 51, 102, 0.6)), url('p6.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+        }
+
+        /* Tombol Hero Baru */
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: transparent;
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-hero-secondary {
+            background-color: transparent;
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-hero-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 86, 179, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        /* --- ARMADA SECTION --- */
+        .fleet {
+            padding: 80px 0;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .car-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .car-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .car-details {
+            padding: 25px;
+        }
+
+        .car-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .car-title h3 {
+            font-size: 1.25rem;
+            color: var(--black);
+        }
+
+        .price {
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .spec-item i {
+            margin-right: 5px;
+            color: var(--dark-blue);
+        }
+
+        .btn-rent {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-rent:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: var(--gradient-theme);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--black);
+            color: #cccccc;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- FLOATING WA BUTTON (REQUESTED STYLE) --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-wa); /* Gradasi Hitam, Putih, Biru */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black); /* Ikon hitam agar kontras */
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1001;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1) rotate(10deg);
+            color: var(--white); /* Saat hover jadi putih */
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.6);
+        }
+
+        .floating-wa::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--black);
+            opacity: 0.3;
+            animation: ripple 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 86, 179, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                background-color: var(--white);
+                width: 100%;
+                height: calc(100vh - 80px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle { display: block; }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-hero-primary, .btn-hero-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .floating-wa {
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-car-side"></i>
+                    Alief RentCar<span>Depok</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#armada">Armada</a></li>
+                    <li><a href="#syarat">Syarat</a></li>
+                    <li><a href="https://wa.me/" class="btn-nav">Pesan Sekarang</a></li>
+                </ul>
+                <div class="menu-toggle" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Tanpa Search Box) -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Perjalanan Nyaman Bersama Partner Terbaik</h1>
+            <p>Sewa mobil lepas kunci atau dengan supir profesional. Harga transparan, unit terawat, dan pelayanan 24 jam.</p>
+            
+            <!-- Tombol CTA Pengganti Search Box -->
+            <div class="hero-buttons">
+                <a href="#armada" class="btn-hero-primary">
+                    <i class="fas fa-car"></i> Lihat Armada Kami
+                </a>
+                <a href="https://wa.me/" class="btn-hero-secondary">
+                    <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="features" id="tentang">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih Kami?</h2>
+                <p>Kami memberikan standar pelayanan tertinggi untuk kenyamanan perjalanan Anda.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Harga Terbaik</h3>
+                    <p>Harga kompetitif tanpa biaya tersembunyi. Apa yang Anda lihat adalah apa yang Anda bayar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-car"></i></div>
+                    <h3>Unit Terbaru</h3>
+                    <p>Armada kami selalu diperbarui dan dirawat secara berkala untuk performa maksimal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Layanan 24/7</h3>
+                    <p>Tim support kami siap membantu kapanpun Anda membutuhkan bantuan di jalan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Asuransi Lengkap</h3>
+                    <p>Berkendara tanpa cemas dengan perlindungan asuransi all-risk untuk setiap unit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Armada Mobil -->
+    <section class="fleet" id="armada">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pilihan Armada Kami</h2>
+                <p>Temukan mobil yang sesuai dengan kebutuhan perjalanan Anda.</p>
+            </div>
+            <div class="fleet-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Lepas Kunci</span>
+                        <img src="p1.jpg" alt="ew brio">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Brio</h3>
+                            <div class="price">Rp 425rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 7 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Manual</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Bensin</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Toyota Avanza'">Pesan via WA</button>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Populer</span>
+                        <img src="p7.jpg" alt="avanza lama">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>Avanza Lama</h3>
+                            <div class="price">Rp 375rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 7 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Diesel</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Innova Reborn'">Pesan via WA</button>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Mewah</span>
+                        <img src="p8.jpg" alt="new avanza">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Avanza</h3>
+                            <div class="price">Rp 485rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 7 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Diesel</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Toyota Fortuner'">Pesan via WA</button>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Kota</span>
+                        <img src="p9.jpg" alt="new cayla">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Cayla</h3>
+                            <div class="price">Rp 375rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 5 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Bensin</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Honda Brio'">Pesan via WA</button>
+                    </div>
+                </div>
+                
+                 <!-- Car 5 -->
+                 <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Keluarga</span>
+                        <img src="p10.jpg" alt="cayla">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Cayla</h3>
+                            <div class="price">Rp 375rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 7 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Bensin</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Mitsubishi Xpander'">Pesan via WA</button>
+                    </div>
+                </div>
+
+                 <!-- Car 6 -->
+                 <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Bisnis</span>
+                        <img src="p13.jpg" alt="AVANZA lama">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>Avanza</h3>
+                            <div class="price">Rp 350rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 6 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-star"></i> VIP</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Toyota Alphard'">Pesan via WA</button>
+                    </div>
+               
+               <!-- Car 6 -->
+                 <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Bisnis</span>
+                        <img src="p12.jpg" alt="new agya">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Agya</h3>
+                            <div class="price">Rp 445rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 6 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-star"></i> VIP</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Toyota Alphard'">Pesan via WA</button>
+                    </div>
+                    </div>
+
+               <!-- Car 5 -->
+                 <div class="car-card">
+                    <div class="car-image">
+                        <span class="car-tag">Keluarga</span>
+                        <img src="p11.jpg" alt="rush">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-title">
+                            <h3>New Rush</h3>
+                            <div class="price">Rp 585rb<span>/hari</span></div>
+                        </div>
+                        <div class="car-specs">
+                            <div class="spec-item"><i class="fas fa-users"></i> 7 Kursi</div>
+                            <div class="spec-item"><i class="fas fa-cog"></i> Matic</div>
+                            <div class="spec-item"><i class="fas fa-gas-pump"></i> Bensin</div>
+                        </div>
+                        <button class="btn-rent" onclick="window.location.href='https://wa.me/085210605733?text=Halo, saya mau sewa Mitsubishi Xpander'">Pesan via WA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2>Siap untuk Perjalanan Anda?</h2>
+            <p>Hubungi kami sekarang untuk mendapatkan penawaran spesial dan reservasi mudah.</p>
+            <a href="https://wa.me/085210605733" class="cta-btn">Hubungi WhatsApp <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <span style="color:white;">AliefRentCar</span><span style="color:var(--primary-blue);">Depok</span>
+                    </div>
+                    <p>Penyedia jasa sewa mobil terpercaya dengan armada lengkap dan pelayanan prima untuk segala kebutuhan perjalanan Anda.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Navigasi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#armada">Daftar Mobil</a></li>
+                        <li><a href="#syarat">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. bedahan,rt./rw/.005/004, pabuaran mekar,kec.cibinong,kabupaten bogor, jawa barat 16916</li>
+                        <li><i class="fas fa-phone"></i> +62 852 1060 5733</li>
+                        <li><i class="fas fa-envelope"></i> info@aliefrentcardepok.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Alief RentCar Depok. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Hitam, Putih, Biru Campuran) -->
+    <a href="https://wa.me/085210605733" class="floating-wa" title="Chat via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Sederhana untuk Menu Mobile -->
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Ubah ikon hamburger menjadi silang
+            const icon = mobileMenu.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu saat link diklik
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
